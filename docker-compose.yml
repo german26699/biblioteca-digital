@@ -1,0 +1,33 @@
+services:
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+
+  svc-catalogo:
+    build: ./svc-catalogo
+    ports:
+      - "127.0.0.1:8091:8091"
+    environment:
+      SPRING_DATA_REDIS_HOST: redis
+    depends_on:
+      - redis
+
+  svc-prestamos:
+    build: ./svc-prestamos
+    ports:
+      - "127.0.0.1:8092:8092"
+    environment:
+      SPRING_DATA_REDIS_HOST: redis
+    depends_on:
+      - redis
+
+  svc-miembros:
+    build: ./svc-miembros
+    ports:
+      - "127.0.0.1:8093:8093"
+    environment:
+      SPRING_DATA_REDIS_HOST: redis
+    depends_on:
+      - redis

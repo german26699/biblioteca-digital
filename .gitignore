@@ -1,0 +1,8 @@
+target/
+.vscode/
+.idea/
+.env
+.env.*
+*.log
+*.class
+*.jar
