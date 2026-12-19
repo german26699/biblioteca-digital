@@ -1,8 +1,13 @@
+package com.biblioteca.catalogo.model;
 
-package com.biblioteca.catalogo;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
+@Entity
+@Table(name = "libros")
 public class Libro {
-
+    @Id
     public String isbn;
     public String titulo;
     public String autor;
@@ -11,5 +16,4 @@ public class Libro {
     public Boolean disponible;
     public Integer copiasTotales;
     public Integer copiasDisponibles;
-
 }
